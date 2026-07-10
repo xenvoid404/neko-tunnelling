@@ -11,23 +11,18 @@ setup_first() {
 	curl -sSfL --connect-timeout 15 "${GH_RAW_REPO}/assets/bin/neofetch" -o /usr/local/bin/neofetch
 	chmod +x /usr/local/bin/neofetch
 	curl -sSfL --connect-timeout 15 "${GH_RAW_REPO}/assets/config/.profile" -o /root/.profile
-	curl -sSfL --connect-timeout 15 "${GH_RAW_REPO}/assets/config/sshd_config" -o /tmp/sshd_config
 	cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
-	sed -e "s|__OPENSSH_PORT_1__|${OPENSSH_PORT_1}|g" \
-		-e "s|__OPENSSH_PORT_2__|${OPENSSH_PORT_2}|g" \
-		-e "s|__OPENSSH_PORT_3__|${OPENSSH_PORT_3}|g" \
-		-e "s|__SSH_BANNER_PATH__|${SSH_BANNER_PATH}|g" \
-		/tmp/sshd_config >/etc/ssh/sshd_config
-	rm -f /tmp/sshd_config
+	curl -sSfL --connect-timeout 15 "${GH_RAW_REPO}/assets/config/sshd_config" -o /etc/ssh/sshd_config
 
 	if ! sshd -t; then
 		print_error "Konfigurasi sshd tidak valid!"
 		print_warning "Melakukan rollback agar ssh tidak terkunci..."
 		mv /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
+		rm -f "$0"
 		exit 1
 	fi
 
 	rm -f /etc/ssh/sshd_config.bak
-	systemctl restart sshd
+	systemctl restart sshd 2>/dev/null || true
 	print_success "Setup dasar selesai."
 }

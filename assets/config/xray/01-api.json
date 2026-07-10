@@ -1,0 +1,6 @@
+{
+    "api": {
+        "tag": "api",
+        "services": ["StatsService", "HandlerService", "RoutingService", "LoggerService"]
+    }
+}

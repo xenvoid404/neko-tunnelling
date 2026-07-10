@@ -11,6 +11,7 @@ check_internet() {
 		print_success "Internet tersedia"
 	else
 		print_error "Tidak ada koneksi internet. Cek jaringan VPS."
+		rm -f "$0"
 		exit 1
 	fi
 }
