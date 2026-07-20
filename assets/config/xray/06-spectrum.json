@@ -1,7 +1,7 @@
 {
     "inbounds": [
         {
-            "port": 58,
+            "port": 1057,
             "listen": "127.0.0.1",
             "protocol": "vless",
             "settings": {
@@ -11,7 +11,7 @@
             "streamSettings": {
                 "network": "ws",
                 "wsSettings": {
-                    "path": "/vless"
+                    "path": "/vless-ws"
                 }
             },
             "sniffing": {
@@ -29,27 +29,9 @@
                 "decryption": "none"
             },
             "streamSettings": {
-                "network": "tcp",
-                "security": "none"
-            },
-            "sniffing": {
-                "enabled": true,
-                "destOverride": ["http", "tls", "quic"]
-            },
-            "tag": "vless-tcp"
-        },
-        {
-            "port": 1057,
-            "listen": "127.0.0.1",
-            "protocol": "vless",
-            "settings": {
-                "clients": [],
-                "decryption": "none"
-            },
-            "streamSettings": {
                 "network": "grpc",
                 "grpcSettings": {
-                    "serviceName": "vless"
+                    "serviceName": "vless-grpc"
                 }
             },
             "sniffing": {
@@ -59,7 +41,7 @@
             "tag": "vless-grpc"
         },
         {
-            "port": 57,
+            "port": 1059,
             "listen": "127.0.0.1",
             "protocol": "vless",
             "settings": {
@@ -69,15 +51,14 @@
             "streamSettings": {
                 "network": "httpupgrade",
                 "httpupgradeSettings": {
-                    "acceptProxyProtocol": false,
-                    "path": "/upvless"
+                    "path": "/vless-up"
                 }
             },
             "sniffing": {
                 "enabled": true,
                 "destOverride": ["http", "tls", "quic"]
             },
-            "tag": "vless-httpupgrade"
+            "tag": "vless-up"
         }
     ]
 }

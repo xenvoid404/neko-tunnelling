@@ -2,23 +2,16 @@
 
 set -euo pipefail
 
-# ==========================================
-# KONFIGURASI PATH
-# ==========================================
 DEV_DIR="/opt/nekotun-dev"
 PROD_DIR="/opt/nekotun-prod"
 
-INSTALLER_SRC="${DEV_DIR}/bash/installer/install.sh"
-INSTALLER_BUNDLE="${DEV_DIR}/bash/installer/bundle.sh"
+INSTALLER_SRC="${DEV_DIR}/bash/install.sh"
 INSTALLER_BIN="${PROD_DIR}/install"
 
 MENU_SRC="${DEV_DIR}/bash/menu/main.sh"
 MENU_BUNDLE="${DEV_DIR}/bash/menu/bundle.sh"
 MENU_BIN="${PROD_DIR}/assets/bin/menu"
 
-# ==========================================
-# UTILITAS LOGGING
-# ==========================================
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
@@ -32,12 +25,9 @@ log_err() {
 	exit 1
 }
 
-# ==========================================
-# FUNGSI ABSTRAKSI BUNDLE & SHC COMPILER
-# ==========================================
 build_shc_binary() {
 	local name="$1"
-	local -n modules_ref="$2" # Bash 4.3+ Nameref untuk menerima array
+	local -n modules_ref="$2"
 	local main_src="$3"
 	local bundle_file="$4"
 	local bin_output="$5"
@@ -75,79 +65,68 @@ build_shc_binary() {
 	fi
 }
 
-# ==========================================
-# WORKFLOW EXECUTION
-# ==========================================
 clean_prod_dir() {
-	log_step "[1/5] Mengosongkan folder production (${PROD_DIR})..."
+	log_step "[1/4] Mengosongkan folder production (${PROD_DIR})..."
 	mkdir -p "${PROD_DIR}"
-
-	# Hapus isi tanpa menghapus folder root prod
-	find "${PROD_DIR}" -mindepth 1 -delete
-	log_success "Folder berhasil dibersihkan"
+	find "${PROD_DIR}" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+	log_success "Folder berhasil dibersihkan (kecuali .git)"
 }
 
 migrate_assets() {
-	log_step "[2/5] Migrasi assets untuk production..."
-
-	mkdir -p "${PROD_DIR}/assets/"{bin,config/systemd}
-
-	pushd "${DEV_DIR}/assets/config/nginx" >/dev/null
-	zip -qr "${PROD_DIR}/assets/config/nginx.zip" .
-	popd >/dev/null
+	log_step "[2/4] Migrasi assets untuk production..."
+	mkdir -p "${PROD_DIR}/assets/"{badvpn,bin,config/systemd,dropbear,neofetch}
 
 	pushd "${DEV_DIR}/assets/config/xray" >/dev/null
 	zip -qr "${PROD_DIR}/assets/config/xray.zip" .
 	popd >/dev/null
 
-	cp -r "${DEV_DIR}/assets/bin/"* "${PROD_DIR}/assets/bin/"
-	cp -r "${DEV_DIR}/assets/config/systemd/"* "${PROD_DIR}/assets/config/systemd/"
+	cp -r "${DEV_DIR}/assets/badvpn/"* "${PROD_DIR}/assets/badvpn/" 2>/dev/null || true
+	cp -r "${DEV_DIR}/assets/bin/"* "${PROD_DIR}/assets/bin/" 2>/dev/null || true
+	cp -r "${DEV_DIR}/assets/config/systemd/"* "${PROD_DIR}/assets/config/systemd/" 2>/dev/null || true
+	cp -r "${DEV_DIR}/assets/dropbear/"* "${PROD_DIR}/assets/dropbear/" 2>/dev/null || true
+	cp -r "${DEV_DIR}/assets/neofetch/"* "${PROD_DIR}/assets/neofetch/" 2>/dev/null || true
 
 	local config_files=(
 		".profile"
 		"banner.why"
-		"dropbear"
-		"haproxy.cfg"
+		"jail.local"
 		"sshd_config"
 		"warp.conf"
-		"ws-proxy.py"
 	)
 	for cfg in "${config_files[@]}"; do
-		cp -r "${DEV_DIR}/assets/config/${cfg}" "${PROD_DIR}/assets/config/"
+		if [[ -f "${DEV_DIR}/assets/config/${cfg}" ]]; then
+			cp -r "${DEV_DIR}/assets/config/${cfg}" "${PROD_DIR}/assets/config/"
+		fi
 	done
 
-	cp -r "${DEV_DIR}/Readme.md" "${PROD_DIR}/"
+	if [[ -f "${DEV_DIR}/Readme.md" ]]; then
+		cp -r "${DEV_DIR}/Readme.md" "${PROD_DIR}/"
+	fi
+
 	log_success "Migrasi asset berhasil"
 }
 
 build_installer() {
-	log_step "[3/5] Melakukan build binary installer..."
-	local MODULES=(
-		"bash/shared/env.sh"
-		"bash/shared/colors.sh"
-		"bash/shared/logger.sh"
-		"bash/installer/check-arch.sh"
-		"bash/installer/check-root.sh"
-		"bash/installer/check-virt.sh"
-		"bash/installer/check-os.sh"
-		"bash/installer/check-internet.sh"
-		"bash/installer/setup-first.sh"
-		"bash/installer/setup-swap.sh"
-		"bash/installer/setup-dropbear.sh"
-		"bash/installer/setup-wsproxy.sh"
-		"bash/installer/setup-warp.sh"
-		"bash/installer/setup-xray.sh"
-		"bash/installer/setup-cert.sh"
-		"bash/installer/setup-haproxy.sh"
-		"bash/installer/setup-nginx.sh"
-		"bash/installer/setup-final.sh"
-	)
+	log_step "[3/4] Melakukan build binary installer..."
 
-	build_shc_binary "Installer" MODULES "${INSTALLER_SRC}" "${INSTALLER_BUNDLE}" "${INSTALLER_BIN}"
+	if [[ ! -f "${INSTALLER_SRC}" ]]; then
+		log_err "File installer (${INSTALLER_SRC}) tidak ditemukan!"
+	fi
+
+	log_info "Kompilasi langsung menggunakan shc..."
+
+	if shc -r -f "${INSTALLER_SRC}" -o "${INSTALLER_BIN}"; then
+		chmod +x "${INSTALLER_BIN}"
+		rm -f "${INSTALLER_SRC}.x.c"
+		log_success "Kompilasi Installer sukses: ${INSTALLER_BIN}"
+	else
+		rm -f "${INSTALLER_SRC}.x.c"
+		log_err "Gagal mengompilasi Installer"
+	fi
 }
 
 build_menu() {
-	log_step "[4/5] Melakukan build binary menu..."
+	log_step "[4/4] Melakukan build binary menu..."
 	local MODULES=(
 		"bash/shared/env.sh"
 		"bash/shared/colors.sh"
@@ -160,57 +139,9 @@ build_menu() {
 	build_shc_binary "Menu" MODULES "${MENU_SRC}" "${MENU_BUNDLE}" "${MENU_BIN}"
 }
 
-build_backend() {
-	log_step "[5/5] Melakukan build backend Node.js..."
-	local DEV_BACKEND="${DEV_DIR}/backend"
-	local PROD_BACKEND="${PROD_DIR}/backend"
-
-	if [[ ! -d "${DEV_BACKEND}" ]]; then
-		log_err "Folder backend (${DEV_BACKEND}) tidak ditemukan!"
-	fi
-
-	mkdir -p "${PROD_BACKEND}"
-	pushd "${DEV_BACKEND}" >/dev/null
-
-	log_info "Membersihkan folder data..."
-	mkdir -p data
-	find data -mindepth 1 -delete # Metode aman menghapus isi folder tanpa error jika kosong
-
-	log_info "Menjalankan migrasi database..."
-	pnpm db:generate
-	pnpm db:push
-
-	log_info "Menyalin folder data ke production..."
-	cp -r data "${PROD_BACKEND}/"
-
-	log_info "Menjalankan build production (tsup)..."
-	pnpm build
-
-	log_info "Menyalin folder dist ke production..."
-	cp -r dist "${PROD_BACKEND}/"
-
-	log_info "Menyalin file konfigurasi package manager..."
-	cp package.json "${PROD_BACKEND}/"
-	cp pnpm-lock.yaml "${PROD_BACKEND}/"
-
-	# Penanganan workspace file (bisa di root project atau backend)
-	if [[ -f "pnpm-workspace.yaml" ]]; then
-		cp pnpm-workspace.yaml "${PROD_BACKEND}/"
-	elif [[ -f "../pnpm-workspace.yaml" ]]; then
-		cp ../pnpm-workspace.yaml "${PROD_BACKEND}/"
-	fi
-
-	popd >/dev/null
-	log_success "Build backend berhasil"
-}
-
-# ==========================================
-# MAIN EXECUTION
-# ==========================================
 clean_prod_dir
 migrate_assets
 build_installer
 build_menu
-build_backend
 
 echo -e "\n${GREEN}=== SELURUH PROSES BUILD SELESAI ===${NC}\n"

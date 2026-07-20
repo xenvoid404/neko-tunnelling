@@ -11,7 +11,7 @@
                 "network": "ws",
                 "security": "none",
                 "wsSettings": {
-                    "path": "/trojan"
+                    "path": "/trojan-ws"
                 }
             },
             "sniffing": {
@@ -19,23 +19,6 @@
                 "destOverride": ["http", "tls", "quic"]
             },
             "tag": "trojan-ws"
-        },
-        {
-            "listen": "127.0.0.1",
-            "port": 1059,
-            "protocol": "trojan",
-            "settings": {
-                "clients": []
-            },
-            "streamSettings": {
-                "network": "tcp",
-                "security": "none"
-            },
-            "sniffing": {
-                "enabled": true,
-                "destOverride": ["http", "tls", "quic"]
-            },
-            "tag": "trojan-tcp"
         },
         {
             "listen": "127.0.0.1",
@@ -47,7 +30,7 @@
             "streamSettings": {
                 "network": "grpc",
                 "grpcSettings": {
-                    "serviceName": "trojan"
+                    "serviceName": "trojan-grpc"
                 }
             },
             "sniffing": {
@@ -66,15 +49,14 @@
             "streamSettings": {
                 "network": "httpupgrade",
                 "httpupgradeSettings": {
-                    "acceptProxyProtocol": false,
-                    "path": "/uptrojan"
+                    "path": "/trojan-up"
                 }
             },
             "sniffing": {
                 "enabled": true,
                 "destOverride": ["http", "tls", "quic"]
             },
-            "tag": "trojan-httpupgrade"
+            "tag": "trojan-up"
         }
     ]
 }

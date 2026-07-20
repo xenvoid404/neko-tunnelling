@@ -1,0 +1,352 @@
+basePath: /
+info:
+  contact: {}
+  description: Selamat datang di dokumentasi Neko Tunneling API
+  title: Neko Tunneling API
+  version: "1.0"
+paths:
+  /api/vps/create/ssh:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: formData
+        name: username
+        required: true
+        type: string
+      - description: Password akun
+        in: formData
+        name: password
+        type: string
+      - description: Limit ip
+        in: formData
+        name: limitIp
+        type: integer
+      - description: Limit quota (bandwidth)
+        in: formData
+        name: limitQuota
+        type: integer
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Akun SSH
+      tags:
+      - Create Akun
+  /api/vps/create/trojan:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: formData
+        name: username
+        required: true
+        type: string
+      - description: Password akun (custom uuid)
+        in: formData
+        name: password
+        type: string
+      - description: Limit ip
+        in: formData
+        name: limitIp
+        type: integer
+      - description: Limit quota (bandwidth)
+        in: formData
+        name: limitQuota
+        type: integer
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Akun Trojan
+      tags:
+      - Create Akun
+  /api/vps/create/vless:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: formData
+        name: username
+        required: true
+        type: string
+      - description: Password akun (custom uuid)
+        in: formData
+        name: password
+        type: string
+      - description: Limit ip
+        in: formData
+        name: limitIp
+        type: integer
+      - description: Limit quota (bandwidth)
+        in: formData
+        name: limitQuota
+        type: integer
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Akun Vless
+      tags:
+      - Create Akun
+  /api/vps/create/vmess:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: formData
+        name: username
+        required: true
+        type: string
+      - description: Password akun (custom uuid)
+        in: formData
+        name: password
+        type: string
+      - description: Limit ip
+        in: formData
+        name: limitIp
+        type: integer
+      - description: Limit quota (bandwidth)
+        in: formData
+        name: limitQuota
+        type: integer
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Akun Vmess
+      tags:
+      - Create Akun
+  /api/vps/delete/ssh/{username}:
+    delete:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Akun SSH
+      tags:
+      - Delete Akun
+  /api/vps/delete/trojan/{username}:
+    delete:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Akun Trojan
+      tags:
+      - Delete Akun
+  /api/vps/delete/vless/{username}:
+    delete:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Akun Vless
+      tags:
+      - Delete Akun
+  /api/vps/delete/vmess/{username}:
+    delete:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Akun Vmess
+      tags:
+      - Delete Akun
+  /api/vps/renew/ssh/{username}:
+    patch:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Renew Akun SSH
+      tags:
+      - Renew Akun
+  /api/vps/renew/trojan/{username}:
+    patch:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Renew Akun Trojan
+      tags:
+      - Renew Akun
+  /api/vps/renew/vless/{username}:
+    patch:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Renew Akun Vless
+      tags:
+      - Renew Akun
+  /api/vps/renew/vmess/{username}:
+    patch:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Username akun
+        in: path
+        name: username
+        required: true
+        type: string
+      - description: Masa aktif (hari)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Renew Akun Vmess
+      tags:
+      - Renew Akun
+  /api/vps/trial/ssh:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Durasi Trial (Menit)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Trial Akun SSH
+      tags:
+      - Trial Akun
+  /api/vps/trial/trojan:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Durasi Trial (Menit)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Trial Akun Trojan
+      tags:
+      - Trial Akun
+  /api/vps/trial/vless:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Durasi Trial (Menit)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Trial Akun Vless
+      tags:
+      - Trial Akun
+  /api/vps/trial/vmess:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Durasi Trial (Menit)
+        in: formData
+        name: expired
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Trial Akun Vmess
+      tags:
+      - Trial Akun
+swagger: "2.0"

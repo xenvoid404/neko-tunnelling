@@ -1,7 +1,7 @@
 {
     "inbounds": [
         {
-            "port": 55,
+            "port": 1054,
             "listen": "127.0.0.1",
             "protocol": "vmess",
             "settings": {
@@ -10,7 +10,7 @@
             "streamSettings": {
                 "network": "ws",
                 "wsSettings": {
-                    "path": "/vmess"
+                    "path": "/vmess-ws"
                 }
             },
             "sniffing": {
@@ -27,26 +27,9 @@
                 "clients": []
             },
             "streamSettings": {
-                "network": "tcp",
-                "security": "none"
-            },
-            "sniffing": {
-                "enabled": true,
-                "destOverride": ["http", "tls", "quic"]
-            },
-            "tag": "vmess-tcp"
-        },
-        {
-            "port": 1054,
-            "listen": "127.0.0.1",
-            "protocol": "vmess",
-            "settings": {
-                "clients": []
-            },
-            "streamSettings": {
                 "network": "grpc",
                 "grpcSettings": {
-                    "serviceName": "vmess"
+                    "serviceName": "vmess-grpc"
                 }
             },
             "sniffing": {
@@ -56,7 +39,7 @@
             "tag": "vmess-grpc"
         },
         {
-            "port": 54,
+            "port": 1056,
             "listen": "127.0.0.1",
             "protocol": "vmess",
             "settings": {
@@ -65,15 +48,14 @@
             "streamSettings": {
                 "network": "httpupgrade",
                 "httpupgradeSettings": {
-                    "acceptProxyProtocol": false,
-                    "path": "/upvmess"
+                    "path": "/vmess-up"
                 }
             },
             "sniffing": {
                 "enabled": true,
                 "destOverride": ["http", "tls", "quic"]
             },
-            "tag": "vmess-httpupgrade"
+            "tag": "vmess-up"
         }
     ]
 }

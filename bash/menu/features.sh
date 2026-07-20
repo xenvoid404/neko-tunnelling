@@ -393,15 +393,15 @@ change_domain() {
 
 		if [[ ! -d "/root/.acme.sh" ]]; then
 			local acme_email="admin@${new_domain}"
-			curl -s https://get.acme.sh | sh -s email="$acme_email" >/dev/null 2>&1 || true
+			curl -s https://get.acme.sh | sh -s email="$acme_email"
 			if [[ -f "/root/.acme.sh/acme.sh" ]]; then
-				/root/.acme.sh/acme.sh --set-default-ca --server letsencrypt >/dev/null 2>&1 || true
+				/root/.acme.sh/acme.sh --set-default-ca --server letsencrypt
 			fi
 		fi
 
 		echo -e ""
 		echo -e "  Mengubah ke ${BLUE1}${new_domain}${NC}..."
-		if /root/.acme.sh/acme.sh --issue -d "$new_domain" --standalone --keylength ec-256 --force >/dev/null 2>&1; then
+		if /root/.acme.sh/acme.sh --issue -d "$new_domain" --standalone --keylength ec-256 --force; then
 			cat "/root/.acme.sh/${new_domain}_ecc/${new_domain}.cer" "/root/.acme.sh/${new_domain}_ecc/${new_domain}.key" >/etc/haproxy/certs/haproxy.pem
 			chmod 600 /etc/haproxy/certs/haproxy.pem
 			echo "$new_domain" >/root/.mydomain

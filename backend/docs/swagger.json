@@ -1,0 +1,524 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Selamat datang di dokumentasi Neko Tunneling API",
+        "title": "Neko Tunneling API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/",
+    "paths": {
+        "/api/vps/create/ssh": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Create Akun"
+                ],
+                "summary": "Create Akun SSH",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Password akun",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit ip",
+                        "name": "limitIp",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit quota (bandwidth)",
+                        "name": "limitQuota",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/create/trojan": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Create Akun"
+                ],
+                "summary": "Create Akun Trojan",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Password akun (custom uuid)",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit ip",
+                        "name": "limitIp",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit quota (bandwidth)",
+                        "name": "limitQuota",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/create/vless": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Create Akun"
+                ],
+                "summary": "Create Akun Vless",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Password akun (custom uuid)",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit ip",
+                        "name": "limitIp",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit quota (bandwidth)",
+                        "name": "limitQuota",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/create/vmess": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Create Akun"
+                ],
+                "summary": "Create Akun Vmess",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Password akun (custom uuid)",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit ip",
+                        "name": "limitIp",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit quota (bandwidth)",
+                        "name": "limitQuota",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/delete/ssh/{username}": {
+            "delete": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Delete Akun"
+                ],
+                "summary": "Delete Akun SSH",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/delete/trojan/{username}": {
+            "delete": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Delete Akun"
+                ],
+                "summary": "Delete Akun Trojan",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/delete/vless/{username}": {
+            "delete": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Delete Akun"
+                ],
+                "summary": "Delete Akun Vless",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/delete/vmess/{username}": {
+            "delete": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Delete Akun"
+                ],
+                "summary": "Delete Akun Vmess",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/renew/ssh/{username}": {
+            "patch": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Renew Akun"
+                ],
+                "summary": "Renew Akun SSH",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/renew/trojan/{username}": {
+            "patch": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Renew Akun"
+                ],
+                "summary": "Renew Akun Trojan",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/renew/vless/{username}": {
+            "patch": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Renew Akun"
+                ],
+                "summary": "Renew Akun Vless",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/renew/vmess/{username}": {
+            "patch": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Renew Akun"
+                ],
+                "summary": "Renew Akun Vmess",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username akun",
+                        "name": "username",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Masa aktif (hari)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/trial/ssh": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Trial Akun"
+                ],
+                "summary": "Trial Akun SSH",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Durasi Trial (Menit)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/trial/trojan": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Trial Akun"
+                ],
+                "summary": "Trial Akun Trojan",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Durasi Trial (Menit)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/trial/vless": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Trial Akun"
+                ],
+                "summary": "Trial Akun Vless",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Durasi Trial (Menit)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/vps/trial/vmess": {
+            "post": {
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Trial Akun"
+                ],
+                "summary": "Trial Akun Vmess",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Durasi Trial (Menit)",
+                        "name": "expired",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        }
+    }
+}
